@@ -1,10 +1,19 @@
-import React from "react";
+import React, { useContext } from "react";
+import { CounterContext } from "../context/counterContext";
 
 // Component GreatGrandChild
-function GreatGrandChild(props) {
+function GreatGrandChild() {
+  const { count, setCount } = useContext(CounterContext);
+
   return (
     <div className="p-10 bg-amber-200">
-      <p>Nilai count di GreatGrandChild dari GrandChild: {props.count}</p>
+      <p>Nilai count di GreatGrandChild dari Parent: {count}</p>
+      <button
+        className="mt-2 p-2 bg-gray-300 rounded-md border"
+        onClick={() => setCount(count + 1)}
+      >
+        Tambah
+      </button>
     </div>
   );
 }
